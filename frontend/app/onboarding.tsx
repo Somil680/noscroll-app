@@ -4,12 +4,12 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useAppStore } from '../store/useAppStore';
+import NoScrollNative from '../modules/noscroll-native';
 
 const slides = [
   {
@@ -27,7 +27,7 @@ const slides = [
   {
     icon: 'shield-checkmark-outline' as const,
     title: 'Stay Focused',
-    description: "We'll redirect you when your limit is reached",
+    description: "We'll automatically redirect you when your limit is reached",
     color: '#FF9800',
   },
 ];
@@ -42,13 +42,26 @@ export default function Onboarding() {
       setCurrentSlide(currentSlide + 1);
     } else {
       completeOnboarding();
-      router.replace('/');
+      
+      // Check if native module is available
+      if (NoScrollNative.isAvailable()) {
+        // Redirect to permissions setup
+        router.replace('/permissions-setup');
+      } else {
+        // On web or iOS, go to main app
+        router.replace('/');
+      }
     }
   };
 
   const handleSkip = () => {
     completeOnboarding();
-    router.replace('/');
+    
+    if (NoScrollNative.isAvailable()) {
+      router.replace('/permissions-setup');
+    } else {
+      router.replace('/');
+    }
   };
 
   const slide = slides[currentSlide];
