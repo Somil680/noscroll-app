@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -14,11 +14,11 @@ import NoScrollNative from '../modules/noscroll-native';
 
 export default function PermissionsSetup() {
   const router = useRouter();
-  const [accessibilityEnabled, setAccessibilityEnabled] = useState(false);
-  const [overlayEnabled, setOverlayEnabled] = useState(false);
-  const [checkingPermissions, setCheckingPermissions] = useState(true);
+  const [accessibilityEnabled, setAccessibilityEnabled] = React.useState(false);
+  const [overlayEnabled, setOverlayEnabled] = React.useState(false);
+  const [checkingPermissions, setCheckingPermissions] = React.useState(true);
 
-  useEffect(() {
+  React.useEffect(() => {
     checkPermissions();
   }, []);
 
@@ -44,14 +44,13 @@ export default function PermissionsSetup() {
 
     Alert.alert(
       'Enable Accessibility Service',
-      'You\'ll be taken to Android Settings. Please:\n\n1. Find "NoScroll Protection Service"\n2. Toggle it ON\n3. Confirm any prompts\n4. Return to this app',
+      'You will be taken to Android Settings. Please:\n\n1. Find "NoScroll Protection Service"\n2. Toggle it ON\n3. Confirm any prompts\n4. Return to this app',
       [
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Open Settings',
           onPress: () => {
             NoScrollNative.openAccessibilitySettings();
-            // Recheck after a delay
             setTimeout(() => checkPermissions(), 2000);
           }
         }
@@ -67,7 +66,7 @@ export default function PermissionsSetup() {
 
     Alert.alert(
       'Display Over Other Apps',
-      'You\'ll be taken to Android Settings. Please toggle "Display over other apps" ON and return.',
+      'You will be taken to Android Settings. Please toggle "Display over other apps" ON and return.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
